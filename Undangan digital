@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DepRY - Jasa Pembuatan Undangan Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9fdf9;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(30, 100, 30, 0.15);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        .logo-icon {
+            background-color: white;
+            color: #2e7d32;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        /* Hamburger Menu */
+        .hamburger-menu {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 24px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        .hamburger-menu span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: white;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .hamburger-menu.active span:nth-child(1) {
+            transform: translateY(10px) rotate(45deg);
+        }
+        
+        .hamburger-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger-menu.active span:nth-child(3) {
+            transform: translateY(-10px) rotate(-45deg);
+        }
+        
+        .mobile-nav {
+            position: fixed;
+            top: 70px;
+            right: -100%;
+            width: 70%;
+            height: calc(100vh - 70px);
+            background-color: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            transition: right 0.4s ease;
+            z-index: 1000;
+            padding: 20px;
+            border-top-left-radius: 15px;
+            border-bottom-left-radius: 15px;
+        }
+        
+        .mobile-nav.active {
+            right: 0;
+        }
+        
+        .mobile-nav ul {
+            list-style: none;
+        }
+        
+        .mobile-nav ul li {
+            margin-bottom: 20px;
+        }
+        
+        .mobile-nav ul li a {
+            text-decoration: none;
+            color: #2e7d32;
+            font-weight: 500;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .mobile-nav ul li a:hover {
+            background-color: #e8f5e9;
+            color: #1b5e20;
+        }
+        
+        .mobile-nav ul li a i {
+            width: 24px;
+            text-align: center;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 40px 0;
+            text-align: center;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .hero h2 {
+            color: #1b5e20;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            color: #555;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            max-width: 90%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .highlight {
+            color: #2e7d32;
+            font-weight: 600;
+            background-color: #e8f5e9;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        
+        .price-badge {
+            display: inline-block;
+            background-color: #ff6b6b;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+        
+        /* Sections */
+        section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: #1b5e20;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #c8e6c9;
+            position: relative;
+            font-weight: 600;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 70px;
+            height: 2px;
+            background-color: #2e7d32;
+        }
+        
+        /* Category Filter */
+        .category-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+            justify-content: center;
+        }
+        
+        .category-btn {
+            padding: 8px 16px;
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: none;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .category-btn.active, .category-btn:hover {
+            background-color: #2e7d32;
+            color: white;
+        }
+        
+        /* Design Grid */
+        .design-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .design-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e0f2e1;
+        }
+        
+        .design-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .design-img {
+            height: 160px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .design-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(46, 125, 50, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .design-card:hover .design-overlay {
+            opacity: 1;
+        }
+        
+        .try-btn {
+            background-color: white;
+            color: #2e7d32;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .design-info {
+            padding: 15px;
+        }
+        
+        .design-title {
+            font-weight: 600;
+            color: #1b5e20;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+        
+        .design-type {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 10px;
+            display: inline-block;
+            background-color: #f1f8e9;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+        
+        .design-price {
+            color: #2e7d32;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .special-price {
+            color: #ff6b6b;
+            font-weight: 700;
+        }
+        
+        /* Modal for Design Preview */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1100;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 400px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            padding: 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            padding: 20px;
+            background-color: #2e7d32;
+            color: white;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            font-weight: 600;
+            font-size: 1.3rem;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+        
+        .modal-body {
+            padding: 20px;
+        }
+        
+        .modal-design-img {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .modal-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .modal-features li i {
+            color: #2e7d32;
+            width: 20px;
+        }
+        
+        /* Ordering Steps */
+        .order-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .step {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #2e7d32;
+            position: relative;
+        }
+        
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            background-color: #2e7d32;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        
+        .step h3 {
+            color: #1b5e20;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #444;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #c8e6c9;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            background-color: #f9fdf9;
+            transition: border 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e7d32' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 15px;
+            padding-right: 40px;
+        }
+        
+        /* Payment Info */
+        .payment-info {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            margin-bottom: 30px;
+            border-top: 4px solid #2e7d32;
+        }
+        
+        .payment-title {
+            color: #1b5e20;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .payment-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        .payment-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 10px;
+            background-color: #f1f8e9;
+            border-radius: 8px;
+        }
+        
+        .payment-step-number {
+            background-color: #2e7d32;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background-color: #2e7d32;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1b5e20;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(27, 94, 32, 0.3);
+        }
+        
+        .btn-block {
+            width: 100%;
+        }
+        
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1b5e20;
+            color: white;
+            padding: 30px 0 20px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+        
+        .footer-contact {
+            margin-bottom: 20px;
+        }
+        
+        .footer-contact p {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .footer-contact i {
+            color: #a5d6a7;
+        }
+        
+        .copyright {
+            font-size: 0.9rem;
+            color: #c8e6c9;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 480px) {
+            .design-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.6rem;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        /* Order Summary */
+        .order-summary {
+            background-color: #f1f8e9;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            border-left: 4px solid #2e7d32;
+        }
+        
+        .summary-title {
+            font-weight: 600;
+            color: #1b5e20;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #c8e6c9;
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+            font-weight: 600;
+            color: #1b5e20;
+            font-size: 1.1rem;
+            padding-top: 5px;
+        }
+        
+        /* Selected Design Display */
+        .selected-design {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .selected-design-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .selected-design-info h4 {
+            color: #1b5e20;
+            margin-bottom: 5px;
+        }
+        
+        /* Payment Methods */
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .payment-method {
+            background-color: #f1f8e9;
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+        
+        .payment-method i {
+            color: #2e7d32;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">D</div>
+                <h1>DepRY</h1>
+            </div>
+            <div class="hamburger-menu" id="hamburgerMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation Menu -->
+        <nav class="mobile-nav" id="mobileNav">
+            <ul>
+                <li><a href="#home"><i class="fas fa-home"></i> Beranda</a></li>
+                <li><a href="#designs"><i class="fas fa-palette"></i> Pilihan Desain</a></li>
+                <li><a href="#pricing"><i class="fas fa-tags"></i> Harga</a></li>
+                <li><a href="#order"><i class="fas fa-shopping-cart"></i> Pesan Sekarang</a></li>
+                <li><a href="#payment-info"><i class="fas fa-credit-card"></i> Cara Bayar</a></li>
+                <li><a href="#contact"><i class="fas fa-phone-alt"></i> Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Undangan Digital Elegan untuk Setiap Momen Spesial</h2>
+            <p>DepRY menghadirkan undangan digital dengan desain <span class="highlight">profesional</span> dan <span class="highlight">harga terjangkau</span>. Cocok untuk pernikahan, ulang tahun, pesta, rapat, bukber, dan berbagai perayaan lainnya.</p>
+            <p>Harga mulai dari <span class="highlight">Rp 20.000</span> saja!<span class="price-badge">TERMURAH!</span></p>
+            <a href="#designs" class="btn btn-primary">Lihat Desain</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Design Categories & Selection -->
+        <section id="designs">
+            <h2 class="section-title">Pilihan Desain Undangan</h2>
+            <p>Pilih kategori dan temukan desain yang sesuai dengan acara Anda. Klik "Coba Desain" untuk melihat preview.</p>
+            
+            <div class="category-filter">
+                <button class="category-btn active" data-category="all">Semua</button>
+                <button class="category-btn" data-category="wedding">Pernikahan</button>
+                <button class="category-btn" data-category="birthday">Ulang Tahun</button>
+                <button class="category-btn" data-category="party">Pesta</button>
+                <button class="category-btn" data-category="meeting">Rapat</button>
+                <button class="category-btn" data-category="bukber">Bukber</button>
+                <button class="category-btn" data-category="celebration">Perayaan</button>
+            </div>
+            
+            <!-- Design Grid -->
+            <div class="design-grid">
+                <!-- Design 1 - Pernikahan -->
+                <div class="design-card" data-category="wedding">
+                    <div class="design-img" style="background-image: url('https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="design-overlay">
+                            <button class="try-btn" data-design="1"><i class="fas fa-eye"></i> Coba Desain</button>
+                        </div>
+                    </div>
+                    <div class="design-info">
+                        <h3 class="design-title">Elegant Garden Wedding</h3>
+                        <span class="design-type">Pernikahan</span>
+                        <div class="design-price">Rp 75.000</div>
+                    </div>
+                </div>
+                
+                <!-- Design 2 - Ulang Tahun -->
+                <div class="design-card" data-category="birthday">
+                    <div class="design-img" style="background-image: url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="design-overlay">
+                            <button class="try-btn" data-design="2"><i class="fas fa-eye"></i> Coba Desain</button>
+                        </div>
+                    </div>
+                    <div class="design-info">
+                        <h3 class="design-title">Colorful Birthday Bash</h3>
+                        <span class="design-type">Ulang Tahun</span>
+                        <div class="design-price">Rp 50.000</div>
+                    </div>
+                </div>
+                
+                <!-- Design 3 - Pesta -->
+                <div class="design-card" data-category="party">
+                    <div class="design-img" style="background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="design-overlay">
+                            <button class="try-btn" data-design="3"><i class="fas fa-eye"></i> Coba Desain</button>
+                        </div>
+                    </div>
+                    <div class="design-info">
+                        <h3 class="design-title">Modern Party Night</h3>
+                        <span class="design-type">Pesta</span>
+                        <div class="design-price">Rp 65.000</div>
+                    </div>
+                </div>
+                
+                <!-- Design 4 - Rapat -->
+                <div class="design-card" data-category="meeting">
+                    <div class="design-img" style="background-image: url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="design-overlay">
+                            <button class="try-btn" data-design="4"><i class="fas fa-eye"></i> Coba Desain</button>
+                        </div>
+                    </div>
+                    <div class="design-info">
+                        <h3 class="design-title">Professional Business Meeting</h3>
+                        <span class="design-type">Rapat</span>
+                        <div class="design-price">Rp 55.000</div>
+                    </div>
+                </div>
+                
+                <!-- Design 5 - Bukber -->
+                <div class="design-card" data-category="bukber">
+                    <div class="design-img" style="background-image: url('https://images.unsplash.com/photo-1594627783136-b2e3c1c8c7f9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="design-overlay">
+                            <button class="try-btn" data-design="5"><i class="fas fa-eye"></i> Coba Desain</button>
+                        </div>
+                    </div>
+                    <div class="design-info">
+                        <h3 class="design-title">Ramadhan Bukber Special</h3>
+                        <span class="design-type">Bukber</span>
+                        <div class="design-price special-price">Rp 20.000</div>
+                        <small style="color:#ff6b6b; font-weight:600;">Harga Spesial!</small>
+                    </div>
+                </div>
+                
+                <!-- Design 6 - Perayaan -->
+                <div class="design-card" data-category="celebration">
+                    <div class="design-img" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="design-overlay">
+                            <button class="try-btn" data-design="6"><i class="fas fa-eye"></i> Coba Desain</button>
+                        </div>
+                    </div>
+                    <div class="design-info">
+                        <h3 class="design-title">Golden Anniversary Celebration</h3>
+                        <span class="design-type">Perayaan</span>
+                        <div class="design-price">Rp 70.000</div>
+                    </div>
+                </div>
+                
+                <!-- Design 7 - Pernikahan -->
+                <div class="design-card" data-category="wedding">
+                    <div class="design-img" style="background-image: url('https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="design-overlay">
+                            <button class="try-btn" data-design="7"><i class="fas fa-eye"></i> Coba Desain</button>
+                        </div>
+                    </div>
+                    <div class="design-info">
+                        <h3 class="design-title">Minimalist Modern Wedding</h3>
+                        <span class="design-type">Pernikahan</span>
+                        <div class="design-price">Rp 80.000</div>
+                    </div>
+                </div>
+                
+                <!-- Design 8 - Bukber -->
+                <div class="design-card" data-category="bukber">
+                    <div class="design-img" style="background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');">
+                        <div class="design-overlay">
+                            <button class="try-btn" data-design="8"><i class="fas fa-eye"></i> Coba Desain</button>
+                        </div>
+                    </div>
+                    <div class="design-info">
+                        <h3 class="design-title">Simple Bukber Gathering</h3>
+                        <span class="design-type">Bukber</span>
+                        <div class="design-price special-price">Rp 25.000</div>
+                        <small style="color:#ff6b6b; font-weight:600;">Ekonomis & Elegan</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Pricing Section -->
+        <section id="pricing">
+            <h2 class="section-title">Harga Terjangkau</h2>
+            <p>Kami menawarkan harga kompetitif untuk kualitas premium. Pengerjaan cepat dalam 1-3 hari.</p>
+            
+            <div class="order-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Paket Ekonomis (Bukber)</h3>
+                    <p><strong class="special-price">Rp 20.000 - Rp 25.000</strong></p>
+                    <ul class="modal-features">
+                        <li><i class="fas fa-check"></i> Desain undangan digital tema Ramadhan</li>
+                        <li><i class="fas fa-check"></i> Custom nama, tanggal, lokasi bukber</li>
+                        <li><i class="fas fa-check"></i> Revisi minor 1x</li>
+                        <li><i class="fas fa-check"></i> File siap bagikan (JPEG/PNG)</li>
+                        <li><i class="fas fa-check"></i> Pengerjaan 1-2 hari</li>
+                    </ul>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Paket Dasar</h3>
+                    <p><strong>Rp 50.000 - Rp 75.000</strong></p>
+                    <ul class="modal-features">
+                        <li><i class="fas fa-check"></i> Desain undangan digital sesuai tema</li>
+                        <li><i class="fas fa-check"></i> Revisi minor 2x</li>
+                        <li><i class="fas fa-check"></i> File siap bagikan (JPEG/PNG)</li>
+                        <li><i class="fas fa-check"></i> Pengerjaan 2-3 hari</li>
+                    </ul>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Paket Premium</h3>
+                    <p><strong>Rp 80.000 - Rp 120.000</strong></p>
+                    <ul class="modal-features">
+                        <li><i class="fas fa-check"></i> Semua fitur paket dasar</li>
+                        <li><i class="fas fa-check"></i> Undangan berbasis web (HTML)</li>
+                        <li><i class="fas fa-check"></i> Fitur RSVP online</li>
+                        <li><i class="fas fa-check"></i> Countdown timer & galeri foto</li>
+                        <li><i class="fas fa-check"></i> Integrasi peta lokasi</li>
+                        <li><i class="fas fa-check"></i> Pengerjaan 1-2 hari</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Ordering Process -->
+        <section id="order">
+            <h2 class="section-title">Cara Pesan Mudah - 3 Langkah Saja</h2>
+            <p>Pesan undangan digital Anda dengan mudah melalui sistem berikut:</p>
+            
+            <div class="order-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Pilih Produk & Isi Data</h3>
+                    <p>Pilih desain yang Anda suka dan isi formulir data diri dengan lengkap.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Kirim Pesanan via WhatsApp</h3>
+                    <p>Data akan dikirim ke admin via WhatsApp. Admin akan merespons dengan instruksi pembayaran.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Bayar & Terima Hasil</h3>
+                    <p>Lakukan pembayaran sesuai instruksi admin via WhatsApp. Terima undangan digital Anda dalam 1-3 hari.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Order Form -->
+        <section id="orderForm">
+            <h2 class="section-title">Form Pemesanan</h2>
+            <p>Isi data dengan lengkap untuk proses pemesanan yang lancar.</p>
+            
+            <!-- Selected Design Display -->
+            <div class="selected-design" id="selectedDesignDisplay" style="display: none;">
+                <div class="selected-design-img" id="selectedDesignImage"></div>
+                <div class="selected-design-info">
+                    <h4 id="selectedDesignTitle"></h4>
+                    <p id="selectedDesignPrice"></p>
+                </div>
+            </div>
+            
+            <form id="orderFormElement">
+                <div class="form-group">
+                    <label class="form-label" for="designSelect">Pilih Desain <span style="color: #d32f2f;">*</span></label>
+                    <select class="form-control" id="designSelect" required>
+                        <option value="">-- Pilih Desain Undangan --</option>
+                        <option value="1" data-price="75000" data-image="https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Elegant Garden Wedding - Rp 75.000</option>
+                        <option value="2" data-price="50000" data-image="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Colorful Birthday Bash - Rp 50.000</option>
+                        <option value="3" data-price="65000" data-image="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Modern Party Night - Rp 65.000</option>
+                        <option value="4" data-price="55000" data-image="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Professional Business Meeting - Rp 55.000</option>
+                        <option value="5" data-price="20000" data-image="https://images.unsplash.com/photo-1594627783136-b2e3c1c8c7f9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Ramadhan Bukber Special - Rp 20.000</option>
+                        <option value="6" data-price="70000" data-image="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Golden Anniversary Celebration - Rp 70.000</option>
+                        <option value="7" data-price="80000" data-image="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Minimalist Modern Wedding - Rp 80.000</option>
+                        <option value="8" data-price="25000" data-image="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Simple Bukber Gathering - Rp 25.000</option>
+                        <option value="custom" data-price="150000" data-image="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Custom Desain (Konsultasi) - Rp 150.000+</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="eventType">Jenis Acara <span style="color: #d32f2f;">*</span></label>
+                    <select class="form-control" id="eventType" required>
+                        <option value="">-- Pilih Jenis Acara --</option>
+                        <option value="wedding">Pernikahan</option>
+                        <option value="birthday">Ulang Tahun</option>
+                        <option value="party">Pesta</option>
+                        <option value="meeting">Rapat</option>
+                        <option value="bukber">Bukber (Buka Puasa Bersama)</option>
+                        <option value="celebration">Perayaan</option>
+                        <option value="other">Lainnya</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="packageType">Jenis Paket <span style="color: #d32f2f;">*</span></label>
+                    <select class="form-control" id="packageType" required>
+                        <option value="">-- Pilih Paket --</option>
+                        <option value="economy">Paket Ekonomis (Bukber) - Rp 20.000-25.000</option>
+                        <option value="basic">Paket Dasar (Rp 50.000 - 75.000)</option>
+                        <option value="premium">Paket Premium (Rp 80.000 - 120.000)</option>
+                        <option value="custom">Paket Custom (Rp 150.000+)</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="name">Nama Lengkap <span style="color: #d32f2f;">*</span></label>
+                        <input type="text" class="form-control" id="name" placeholder="Masukkan nama lengkap" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Nomor WhatsApp <span style="color: #d32f2f;">*</span></label>
+                        <input type="tel" class="form-control" id="phone" placeholder="Contoh: 085697349549" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="email">Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="Masukkan email (opsional)">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="eventDate">Tanggal Acara</label>
+                    <input type="date" class="form-control" id="eventDate">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="notes">Catatan Tambahan</label>
+                    <textarea class="form-control" id="notes" rows="3" placeholder="Tulis detail tambahan, permintaan khusus, atau pertanyaan..."></textarea>
+                </div>
+                
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <div class="summary-title">Ringkasan Pesanan</div>
+                    <div class="summary-item">
+                        <span>Harga Desain:</span>
+                        <span id="summaryDesignPrice">Rp 0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Biaya Admin:</span>
+                        <span>Rp 0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Total:</span>
+                        <span id="summaryTotalPrice">Rp 0</span>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fab fa-whatsapp"></i> Kirim Pesanan ke WhatsApp
+                </button>
+                <p style="text-align: center; margin-top: 10px; font-size: 0.9rem; color: #666;">
+                    Data akan dikirim ke admin DepRY (085697349549). Admin akan merespons dengan instruksi pembayaran via WhatsApp.
+                </p>
+            </form>
+        </section>
+        
+        <!-- Payment Info -->
+        <section id="payment-info">
+            <h2 class="section-title">Cara Pembayaran</h2>
+            <p>Setelah mengirim pesanan, admin akan memberikan instruksi pembayaran lengkap via WhatsApp.</p>
+            
+            <div class="payment-info">
+                <h3 class="payment-title">Proses Pembayaran via WhatsApp</h3>
+                
+                <div class="payment-steps">
+                    <div class="payment-step">
+                        <div class="payment-step-number">1</div>
+                        <div>
+                            <strong>Kirim Pesanan via Form</strong>
+                            <p>Isi form pemesanan dan kirim ke admin WhatsApp. Anda akan mendapatkan konfirmasi dari admin.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-step">
+                        <div class="payment-step-number">2</div>
+                        <div>
+                            <strong>Terima Instruksi Pembayaran</strong>
+                            <p>Admin akan mengirimkan detail pembayaran (jumlah, metode, dan nomor rekening/QRIS) via WhatsApp.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-step">
+                        <div class="payment-step-number">3</div>
+                        <div>
+                            <strong>Konfirmasi Pembayaran</strong>
+                            <p>Setelah transfer, kirim bukti pembayaran ke admin via WhatsApp untuk konfirmasi.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-step">
+                        <div class="payment-step-number">4</div>
+                        <div>
+                            <strong>Proses Pengerjaan</strong>
+                            <p>Setelah pembayaran dikonfirmasi, kami akan memproses undangan digital Anda dalam 1-3 hari.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="payment-methods">
+                    <div class="payment-method">
+                        <i class="fas fa-qrcode"></i>
+                        <span>QRIS</span>
+                    </div>
+                    <div class="payment-method">
+                        <i class="fas fa-university"></i>
+                        <span>Transfer Bank</span>
+                    </div>
+                    <div class="payment-method">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>E-Wallet</span>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 20px; font-size: 0.9rem; color: #666;">
+                    <i class="fas fa-info-circle"></i> Semua transaksi pembayaran dilakukan melalui WhatsApp untuk keamanan dan kemudahan komunikasi.
+                </p>
+            </div>
+        </section>
+        
+        <!-- Contact -->
+        <section id="contact">
+            <h2 class="section-title">Kontak & Layanan</h2>
+            <p>Kami siap membantu Anda membuat undangan digital yang spesial. Hubungi kami untuk konsultasi gratis.</p>
+            
+            <div class="step">
+                <h3><i class="fas fa-headset"></i> Layanan Pelanggan</h3>
+                <p>Admin DepRY siap membantu Anda:</p>
+                <ul class="modal-features">
+                    <li><i class="fas fa-check"></i> Konsultasi pemilihan desain</li>
+                    <li><i class="fas fa-check"></i> Bantuan proses pemesanan</li>
+                    <li><i class="fas fa-check"></i> Konfirmasi pembayaran via WhatsApp</li>
+                    <li><i class="fas fa-check"></i> Proses revisi desain</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>WhatsApp:</strong> 085697349549</p>
+                <p><strong>Email:</strong> admin@depry.com</p>
+                <p><strong>Jam Operasional:</strong> Senin - Minggu, 08.00 - 22.00 WIB</p>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">DepRY</div>
+            <div class="footer-contact">
+                <p><i class="fas fa-phone-alt"></i> 085697349549</p>
+                <p><i class="fas fa-envelope"></i> admin@depry.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> Layanan Undangan Digital Seluruh Indonesia</p>
+            </div>
+            <div class="copyright">
+                &copy; 2026 DepRY - Jasa Pembuatan Undangan Digital. All rights reserved.
+            </div>
+        </div>
+    </footer>
+    
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/6285697349549?text=Halo%20DepRY%2C%20saya%20ingin%20konsultasi%20tentang%20undangan%20digital" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- Design Preview Modal -->
+    <div class="modal" id="designModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalDesignTitle">Preview Desain</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-design-img" id="modalDesignImage"></div>
+                <div id="modalDesignDescription">
+                    <h4>Fitur Utama:</h4>
+                    <ul class="modal-features">
+                        <li><i class="fas fa-check"></i> Desain responsif & modern</li>
+                        <li><i class="fas fa-check"></i> Dapat disesuaikan (nama, tanggal, lokasi)</li>
+                        <li><i class="fas fa-check"></i> Mudah dibagikan via WhatsApp & media sosial</li>
+                        <li><i class="fas fa-check"></i> File berkualitas tinggi</li>
+                        <li><i class="fas fa-check"></i> Pilihan paket: Ekonomis, Dasar, Premium, atau Custom</li>
+                    </ul>
+                    <p>Undangan digital semakin populer karena fleksibilitas dan efisiensinya. Dengan undangan digital, Anda bisa mengirim ke banyak tamu tanpa batasan jumlah maupun biaya tambahan.</p>
+                </div>
+                <button class="btn btn-primary btn-block" id="selectDesignBtn">
+                    <i class="fas fa-check-circle"></i> Pilih Desain Ini
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Mobile Navigation Toggle
+        const hamburgerMenu = document.getElementById('hamburgerMenu');
+        const mobileNav = document.getElementById('mobileNav');
+        
+        hamburgerMenu.addEventListener('click', () => {
+            hamburgerMenu.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+        });
+        
+        // Close mobile nav when clicking a link
+        const navLinks = document.querySelectorAll('.mobile-nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburgerMenu.classList.remove('active');
+                mobileNav.classList.remove('active');
+            });
+        });
+        
+        // Design Category Filtering
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const designCards = document.querySelectorAll('.design-card');
+        
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const category = btn.dataset.category;
+                
+                // Filter design cards
+                designCards.forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.classList.add('fade-in');
+                        }, 10);
+                    } else {
+                        card.style.display = 'none';
+                        card.classList.remove('fade-in');
+                    }
+                });
+            });
+        });
+        
+        // Design Preview Modal
+        const tryBtns = document.querySelectorAll('.try-btn');
+        const designModal = document.getElementById('designModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalDesignImage = document.getElementById('modalDesignImage');
+        const modalDesignTitle = document.getElementById('modalDesignTitle');
+        const selectDesignBtn = document.getElementById('selectDesignBtn');
+        
+        // Design data for modal
+        const designs = {
+            1: {
+                title: "Elegant Garden Wedding",
+                image: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                price: 75000,
+                category: "wedding"
+            },
+            2: {
+                title: "Colorful Birthday Bash",
+                image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                price: 50000,
+                category: "birthday"
+            },
+            3: {
+                title: "Modern Party Night",
+                image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                price: 65000,
+                category: "party"
+            },
+            4: {
+                title: "Professional Business Meeting",
+                image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                price: 55000,
+                category: "meeting"
+            },
+            5: {
+                title: "Ramadhan Bukber Special",
+                image: "https://images.unsplash.com/photo-1594627783136-b2e3c1c8c7f9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                price: 20000,
+                category: "bukber"
+            },
+            6: {
+                title: "Golden Anniversary Celebration",
+                image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                price: 70000,
+                category: "celebration"
+            },
+            7: {
+                title: "Minimalist Modern Wedding",
+                image: "https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                price: 80000,
+                category: "wedding"
+            },
+            8: {
+                title: "Simple Bukber Gathering",
+                image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                price: 25000,
+                category: "bukber"
+            }
+        };
+        
+        let currentDesignId = null;
+        
+        // Open modal when try button is clicked
+        tryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentDesignId = btn.dataset.design;
+                const design = designs[currentDesignId];
+                
+                modalDesignImage.style.backgroundImage = `url('${design.image}')`;
+                modalDesignTitle.textContent = design.title;
+                
+                // Update select button
+                selectDesignBtn.innerHTML = `<i class="fas fa-check-circle"></i> Pilih "${design.title}" - Rp ${design.price.toLocaleString('id-ID')}`;
+                
+                designModal.style.display = 'flex';
+            });
+        });
+        
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            designModal.style.display = 'none';
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === designModal) {
+                designModal.style.display = 'none';
+            }
+        });
+        
+        // Select design from modal
+        selectDesignBtn.addEventListener('click', () => {
+            if (currentDesignId) {
+                const design = designs[currentDesignId];
+                const designSelect = document.getElementById('designSelect');
+                
+                // Find and select the corresponding option
+                for (let i = 0; i < designSelect.options.length; i++) {
+                    if (designSelect.options[i].value === currentDesignId) {
+                        designSelect.selectedIndex = i;
+                        break;
+                    }
+                }
+                
+                // Trigger change event to update summary
+                designSelect.dispatchEvent(new Event('change'));
+                
+                // Scroll to form
+                document.getElementById('orderForm').scrollIntoView({ behavior: 'smooth' });
+                
+                // Close modal
+                designModal.style.display = 'none';
+                
+                // Show selected design display
+                const selectedDesignDisplay = document.getElementById('selectedDesignDisplay');
+                const selectedDesignImage = document.getElementById('selectedDesignImage');
+                const selectedDesignTitle = document.getElementById('selectedDesignTitle');
+                const selectedDesignPrice = document.getElementById('selectedDesignPrice');
+                
+                selectedDesignImage.style.backgroundImage = `url('${design.image}')`;
+                selectedDesignTitle.textContent = design.title;
+                selectedDesignPrice.textContent = `Rp ${design.price.toLocaleString('id-ID')}`;
+                selectedDesignDisplay.style.display = 'flex';
+            }
+        });
+        
+        // Order Form Handling
+        const orderForm = document.getElementById('orderFormElement');
+        const designSelect = document.getElementById('designSelect');
+        const summaryDesignPrice = document.getElementById('summaryDesignPrice');
+        const summaryTotalPrice = document.getElementById('summaryTotalPrice');
+        
+        // Update order summary when design is selected
+        designSelect.addEventListener('change', () => {
+            const selectedOption = designSelect.options[designSelect.selectedIndex];
+            const price = selectedOption.dataset.price || 0;
+            const image = selectedOption.dataset.image || '';
+            
+            // Update summary
+            summaryDesignPrice.textContent = `Rp ${parseInt(price).toLocaleString('id-ID')}`;
+            summaryTotalPrice.textContent = `Rp ${parseInt(price).toLocaleString('id-ID')}`;
+            
+            // Show selected design display
+            if (price > 0) {
+                const selectedDesignDisplay = document.getElementById('selectedDesignDisplay');
+                const selectedDesignImage = document.getElementById('selectedDesignImage');
+                const selectedDesignTitle = document.getElementById('selectedDesignTitle');
+                const selectedDesignPrice = document.getElementById('selectedDesignPrice');
+                
+                selectedDesignImage.style.backgroundImage = `url('${image}')`;
+                selectedDesignTitle.textContent = selectedOption.text.split(' - ')[0];
+                selectedDesignPrice.textContent = `Rp ${parseInt(price).toLocaleString('id-ID')}`;
+                selectedDesignDisplay.style.display = 'flex';
+            }
+        });
+        
+        // Form submission to WhatsApp
+        orderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const designSelect = document.getElementById('designSelect');
+            const selectedDesign = designSelect.options[designSelect.selectedIndex].text;
+            const eventType = document.getElementById('eventType').value;
+            const packageType = document.getElementById('packageType').value;
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const eventDate = document.getElementById('eventDate').value;
+            const notes = document.getElementById('notes').value;
+            
+            // Format date
+            let formattedDate = '-';
+            if (eventDate) {
+                const dateObj = new Date(eventDate);
+                formattedDate = dateObj.toLocaleDateString('id-ID', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+            }
+            
+            // Get price from summary
+            const priceText = summaryTotalPrice.textContent;
+            
+            // Create WhatsApp message
+            const message = `*PESANAN UNDANGAN DIGITAL DEPRY*%0A%0A` +
+                           `*Detail Pemesan:*%0A` +
+                           `Nama: ${name}%0A` +
+                           `WhatsApp: ${phone}%0A` +
+                           `Email: ${email || '-'}%0A%0A` +
+                           `*Detail Pesanan:*%0A` +
+                           `Desain: ${selectedDesign}%0A` +
+                           `Jenis Acara: ${document.getElementById('eventType').options[document.getElementById('eventType').selectedIndex].text}%0A` +
+                           `Paket: ${document.getElementById('packageType').options[document.getElementById('packageType').selectedIndex].text}%0A` +
+                           `Tanggal Acara: ${formattedDate}%0A` +
+                           `Total Harga: ${priceText}%0A%0A` +
+                           `*Catatan Tambahan:*%0A${notes || '-'}%0A%0A` +
+                           `_Mohon berikan instruksi pembayaran untuk pesanan ini._`;
+            
+            // Open WhatsApp with pre-filled message
+            window.open(`https://wa.me/6285697349549?text=${message}`, '_blank');
+            
+            // Show confirmation
+            alert('Pesanan Anda berhasil dikirim! Admin DepRY akan segera merespons dengan instruksi pembayaran via WhatsApp.');
+            
+            // Reset form (optional)
+            setTimeout(() => {
+                orderForm.reset();
+                document.getElementById('selectedDesignDisplay').style.display = 'none';
+                summaryDesignPrice.textContent = 'Rp 0';
+                summaryTotalPrice.textContent = 'Rp 0';
+            }, 1000);
+        });
+        
+        // Auto-scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+        
+        // Initialize with today's date as min for event date
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('eventDate').min = today;
+    </script>
+</body>
+</html>
